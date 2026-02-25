@@ -84,6 +84,7 @@ app.controller("myCtrl", function ($scope) {
   $scope.dragonflight = false;
   $scope.supremeintellect = false;
   $scope.diminishineptitude = false;
+  $scope.diminishineptitudebackfire = false;
   $scope.on_screen_cookies = 0;
   $scope.min_combo_length = 2;
   $scope.max_combo_length = 4;
@@ -215,10 +216,7 @@ app.controller("myCtrl", function ($scope) {
   $scope.update_cookies = function () {
     $scope.cookies = [];
     $scope.randomSeeds = [];
-    $scope.baseBackfireChance =
-      0.15 *
-      ($scope.supremeintellect ? 1.1 : 1) *
-      ($scope.diminishineptitude ? 0.1 : 1);
+    $scope.baseBackfireChance = 0.15 * ($scope.supremeintellect ? 1.1 : 1) * ($scope.diminishineptitude ? 0.1 : 1) * ($scope.diminishineptitudebackfire ? 5 : 1);
     $scope.backfireChance =
       $scope.baseBackfireChance + 0.15 * $scope.on_screen_cookies;
     $scope.displayCookies = [];
@@ -524,7 +522,8 @@ app.controller("myCtrl", function ($scope) {
             (0.15 * $scope.on_screen_cookies +
               0.15 *
                 (1 + 0.1 * $scope.supremeintellect) *
-                (1 - 0.9 * $scope.diminishineptitude)))
+                (1 - 0.9 * $scope.diminishineptitude) *
+				(1 + 4 * $scope.diminishineptitudebackfire))
     ) {
       /* Random is called a few times in setting up the golden cookie */
       if (chime == 1) Math.random();
@@ -650,7 +649,7 @@ app.controller("myCtrl", function ($scope) {
         Game.Earn(val);
         Game.Notify(
           "Conjure baked goods!",
-          "You magic <b>" +
+          "Your magic <b>" +
             Beautify(val) +
             " cookie" +
             (val == 1 ? "" : "s") +
@@ -1044,3 +1043,4 @@ app.controller("myCtrl", function ($scope) {
     $scope.load_game(null, true);
   }
 });
+
