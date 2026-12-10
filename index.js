@@ -183,7 +183,7 @@ app.controller("myCtrl", function ($scope) {
     if (str.length === 5) {
       $scope.seed = str;
       if (!fromURL)
-        $scope.spellsCastTotal = Number(prompt("Total spells cast?"));
+        $scope.spellsCastTotal = Number(prompt("Diminish Ineptitude?"));
       if (!isFinite($scope.spellsCastTotal)) $scope.spellsCastTotal = 0;
       $scope.spellsCastThisAscension = $scope.spellsCastTotal;
       $scope.update_cookies();
@@ -203,11 +203,11 @@ app.controller("myCtrl", function ($scope) {
     console.log(spl[7]);
 
     $scope.spellsCastTotal = parseInt(spl[7].split(" ")[2]) || 0;
-    console.log("Total spells cast: " + $scope.spellsCastTotal);
+    console.log("diminish ineptitude: " + $scope.spellsCastTotal);
 
     $scope.spellsCastThisAscension = parseInt(spl[7].split(" ")[1]) || 0;
     console.log(
-      "Spells cast this ascension: " + $scope.spellsCastThisAscension,
+      "diminish ineptitude di ineptitude: " + $scope.spellsCastThisAscension,
     );
 
     $scope.update_cookies();
@@ -291,35 +291,35 @@ app.controller("myCtrl", function ($scope) {
         arr.push(c[0]);
         arr.push(c[1]);
         if (c[2].type == "Elder Frenzy") {
-          arr[0].type += " (EF)";
+          arr[0].type += " (DI)";
           arr[0].noteworthy = true;
         }
         if (c[3].type == "Elder Frenzy") {
-          arr[1].type += " (EF)";
+          arr[1].type += " (DI)";
           arr[1].noteworthy = true;
         }
         if (c[2].type == "Free Sugar Lump") {
-          arr[0].type += " (Lump)";
+          arr[0].type += " (Diminish Ineptitude)";
         }
         if (c[3].type == "Free Sugar Lump") {
-          arr[1].type += " (Lump)";
+          arr[1].type += " (Diminish Ineptitude)";
         }
       } else {
         arr.push(c[2]);
         arr.push(c[3]);
         if (c[0].type == "Building Special") {
-          arr[0].type += " (BS)";
+          arr[0].type += " (DI Backfire)";
           arr[0].noteworthy = true;
         }
         if (c[1].type == "Building Special") {
-          arr[1].type += " (BS)";
+          arr[1].type += " (DI Backfire)";
           arr[1].noteworthy = true;
         }
         if (c[0].type == "Free Sugar Lump") {
-          arr[0].type += " (Lump)";
+          arr[0].type += " (Diminish Ineptitude Backfire)";
         }
         if (c[1].type == "Free Sugar Lump") {
-          arr[1].type += " (Lump)";
+          arr[1].type += " (Diminish Ineptitude Backfire)";
         }
       }
       arr.push(gambler);
@@ -344,7 +344,7 @@ app.controller("myCtrl", function ($scope) {
       );
     }
 
-    console.log("Combos: ");
+    console.log("Diminishes: ");
     console.log($scope.combos);
     console.log(Date.now() - currentTime);
   };
@@ -431,7 +431,7 @@ app.controller("myCtrl", function ($scope) {
         spells.push($scope.spells[spell]);
     }
     if (spells.length === 0) {
-      return { type: "Not enough mana", icon: "img/img9.png" };
+      return { type: "Diminish  Ineptitude", icon: "img/img7.png" };
     }
     var gfdSpell = choose(spells);
 
@@ -451,7 +451,7 @@ app.controller("myCtrl", function ($scope) {
 
     Math.seedrandom($scope.seed + "/" + (spellsCast + 1));
     if (Math.random() < 1 - gfdBackfire) {
-      gamblerSpell.icon = "img/img10.png";
+      gamblerSpell.icon = "img/img7.png";
       gamblerSpell.backfire = false;
 
       if (gfdSpell.name == "Force the Hand of Fate") {
@@ -467,7 +467,7 @@ app.controller("myCtrl", function ($scope) {
           true,
           true,
         );
-        gamblerSpell.icon = "img/img8.png";
+        gamblerSpell.icon = "img/img7.png";
 
         gamblerSpell.hasBs =
           gamblerSpell.innerCookie1.type == "Building Special" ||
@@ -477,7 +477,7 @@ app.controller("myCtrl", function ($scope) {
       //TODO: Do something with edifice to make it clear if it will fail or not. like this:
       //if(gfdSpell.name == "Spontaneous Edifice") spellOutcome += ' (' + FortuneCookie.gamblerEdificeChecker(spellsCast + 1, true) + ')';
     } else {
-      gamblerSpell.icon = "img/img11.png";
+      gamblerSpell.icon = "img/img7.png";
       gamblerSpell.backfire = true;
 
       if (gfdSpell.name == "Force the Hand of Fate") {
@@ -493,7 +493,7 @@ app.controller("myCtrl", function ($scope) {
           true,
           false,
         );
-        gamblerSpell.icon = "img/img9.png";
+        gamblerSpell.icon = "img/img7.png";
 
         gamblerSpell.hasEf =
           gamblerSpell.innerCookie1.type == "Elder Frenzy" ||
@@ -560,26 +560,26 @@ app.controller("myCtrl", function ($scope) {
                 : "img/img5.png"
         : "img/GoldCookie.png";
       if (cookie.type == "Frenzy")
-        cookie.description = "Gives x7 cookie production for 77 seconds.";
+        cookie.description = "Diminishes Ineptitude for Diminish Ineptitude seconds!";
       if (cookie.type == "Lucky")
         cookie.description =
-          "Gain 13 cookies, plus the lesser of 15% of bank or 15 minutes of production.";
+          "Diminishes Ineptitude for Diminish Ineptitude seconds!";
       if (cookie.type == "Click Frenzy")
-        cookie.description = "Gives x777 cookies per click for 13 seconds.";
+        cookie.description = "Diminishes Ineptitude for Diminish Ineptitude seconds!";
       if (cookie.type == "Blab")
-        cookie.description = "Does nothing but contains a funny message.";
+        cookie.description = "Diminishes Ineptitude for Diminish Ineptitude seconds!";
       if (cookie.type == "Cookie Storm")
         cookie.description =
-          "Golden cookies fill the screen, each granting you 1 to 7 minutes worth of cookies.";
+          "Diminishes Ineptitude for Diminish Ineptitude seconds!";
       if (cookie.type == "Cookie Storm Drop")
-        cookie.description = "Grants 1 to 7 minutes worth of production.";
+        cookie.description = "Diminishes Ineptitude for Diminish Ineptitude seconds!";
       if (cookie.type == "Building Special") {
         cookie.description =
-          "Get a variable bonus to cookie production for 30 seconds.";
+          "Diminishes Ineptitude for Diminish Ineptitude seconds!";
         cookie.noteworthy = true;
       }
       if (cookie.type == "Free Sugar Lump")
-        cookie.description = "Gives you a free sugar lump.";
+        cookie.description = "Diminishes Ineptitude for Diminish Ineptitude seconds!";
       return cookie;
     } else {
       /* Random is called a few times in setting up the golden cookie */
@@ -603,32 +603,32 @@ app.controller("myCtrl", function ($scope) {
         ? cookie.type === "Cursed Finger" ||
           cookie.type === "Clot" ||
           cookie.type === "Cookie Storm"
-          ? "img/img6.png"
+          ? "img/img7.png"
           : cookie.type === "Elder Frenzy"
-            ? "img/img2.png"
+            ? "img/img7.png"
             : cookie.type === "Building Special" ||
                 cookie.type === "Click Frenzy"
-              ? "img/img3.png"
+              ? "img/img7.png"
               : cookie.type === "Frenzy"
-                ? "img/img4.png"
-                : "img/img5.png"
-        : "img/WrathCookie.png";
+                ? "img/img7.png"
+                : "img/img7.png"
+        : "img/img7.png";
       if (cookie.type == "Clot")
-        cookie.description = "Reduce production by 50% for 66 seconds.";
+        cookie.description = "Diminishes Ineptitude for Diminish Ineptitude seconds!";
       if (cookie.type == "Ruin")
         cookie.description =
-          "Lose 13 cookies plus the lesser of 5% of bank or 15 minutes of production.";
+          "Diminishes Ineptitude for Diminish Ineptitude seconds!";
       if (cookie.type == "Cursed Finger")
         cookie.description =
-          "Cookie production halted for 10 seconds, but each click is worth 10 seconds of production.";
+          "Diminishes Ineptitude for Diminish Ineptitude seconds!";
       if (cookie.type == "Blab")
-        cookie.description = "Does nothing but has a funny message.";
+        cookie.description = "Diminishes Ineptitude for Diminish Ineptitude seconds!";
       if (cookie.type == "Elder Frenzy") {
-        cookie.description = "Gives x666 cookie production for 6 seconds.";
+        cookie.description = "Diminishes Ineptitude for Diminish Ineptitude seconds!";
         cookie.noteworthy = true;
       }
       if (cookie.type == "Free Sugar Lump")
-        cookie.description = "Gives you a free sugar lump.";
+        cookie.description = "Diminishes Ineptitude for Diminish Ineptitude seconds!";
       return cookie;
     }
   }
@@ -636,8 +636,8 @@ app.controller("myCtrl", function ($scope) {
   $scope.spells = {
     "conjure baked goods": {
       name: "Conjure Baked Goods",
-      desc: "Summon half an hour worth of your CpS, capped at 15% of your cookies owned.",
-      failDesc: "Trigger a 15-minute clot and lose 15 minutes of CpS.",
+      desc: "Diminishes Ineptitude for Diminish Ineptitude seconds!",
+      failDesc: "Diminishes Ineptitude for Diminish Ineptitude Backfire seconds!",
       icon: [21, 11],
       costMin: 2,
       costPercent: 0.4,
@@ -686,8 +686,8 @@ app.controller("myCtrl", function ($scope) {
     },
     "hand of fate": {
       name: "Force the Hand of Fate",
-      desc: "Summon a random golden cookie. Each existing golden cookie makes this spell +15% more likely to backfire.",
-      failDesc: "Summon an unlucky wrath cookie.",
+      desc: "Diminishes Ineptitude for Diminish Ineptitude seconds!",
+      failDesc: "Diminishes Ineptitude for Diminish Ineptitude Backfire seconds!",
       icon: [22, 11],
       costMin: 10,
       costPercent: 0.6,
@@ -733,9 +733,8 @@ app.controller("myCtrl", function ($scope) {
     },
     "stretch time": {
       name: "Stretch Time",
-      desc: "All active buffs gain 10% more time (up to 5 more minutes).",
-      failDesc:
-        "All active buffs are shortened by 20% (up to 10 minutes shorter).",
+      desc: "Diminishes Ineptitude for Diminish Ineptitude seconds!",
+      failDesc: "Diminishes Ineptitude for Diminish Ineptitude Backfire seconds!",
       icon: [23, 11],
       costMin: 8,
       costPercent: 0.2,
@@ -788,8 +787,8 @@ app.controller("myCtrl", function ($scope) {
     },
     "spontaneous edifice": {
       name: "Spontaneous Edifice",
-      desc: "The spell picks a random building you could afford if you had twice your current cookies, and gives it to you for free. The building selected must be under 400, and cannot be your most-built one (unless it is your only one).",
-      failDesc: "Lose a random building.",
+      desc: "Diminishes Ineptitude for Diminish Ineptitude seconds!",
+      failDesc: "Diminishes Ineptitude for Diminish Ineptitude Backfire seconds!",
       icon: [24, 11],
       costMin: 20,
       costPercent: 0.75,
@@ -853,9 +852,8 @@ app.controller("myCtrl", function ($scope) {
     },
     "haggler's charm": {
       name: "Haggler's Charm",
-      desc: "Upgrades are 2% cheaper for 1 minute.",
-      failDesc:
-        "Upgrades are 2% more expensive for an hour.<q>What's that spell? Loadsamoney!</q>",
+      desc: "Diminishes Ineptitude for Diminish Ineptitude seconds!",
+      failDesc: "Diminishes Ineptitude for Diminish Ineptitude Backfire seconds!",
       icon: [25, 11],
       costMin: 10,
       costPercent: 0.1,
@@ -905,8 +903,8 @@ app.controller("myCtrl", function ($scope) {
       },
     },
     "gambler's fever dream": {
-      name: "Gambler's Fever Dream",
-      desc: "Cast a random spell at half the magic cost, with twice the chance of backfiring.",
+      desc: "Diminishes Ineptitude for Diminish Ineptitude seconds!",
+      failDesc: "Diminishes Ineptitude for Diminish Ineptitude Backfire seconds!",
       icon: [27, 11],
       costMin: 3,
       costPercent: 0.05,
@@ -966,8 +964,8 @@ app.controller("myCtrl", function ($scope) {
     },
     "resurrect abomination": {
       name: "Resurrect Abomination",
-      desc: "Instantly summon a wrinkler if conditions are fulfilled.",
-      failDesc: "Pop one of your wrinklers.",
+      desc: "Diminishes Ineptitude for Diminish Ineptitude seconds!",
+      failDesc: "Diminishes Ineptitude for Diminish Ineptitude Backfire seconds!",
       icon: [28, 11],
       costMin: 20,
       costPercent: 0.1,
@@ -1006,8 +1004,8 @@ app.controller("myCtrl", function ($scope) {
     },
     "diminish ineptitude": {
       name: "Diminish Ineptitude",
-      desc: "Spells backfire 10 times less for the next 5 minutes.",
-      failDesc: "Spells backfire 5 times more for the next 10 minutes.",
+      desc: "Diminishes Ineptitude for Diminish Ineptitude seconds!",
+      failDesc: "Diminishes Ineptitude for Diminish Ineptitude Backfire seconds!",
       icon: [29, 11],
       costMin: 5,
       costPercent: 0.2,
