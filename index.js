@@ -425,7 +425,7 @@ app.controller('myCtrl', ['$scope', '$mdDialog', function ($scope, $mdDialog) {
     if (!isFinite(n) || n < 1) return;
     var currentTime = Date.now();
     $scope.spellsCastThisAscension += n;
-    $scope.spellsCastTotal += n;
+    $scope.setSpellsCastTotal($scope.spellsCastTotal + n);
     // Drop the first n rows.
     $scope.cookies.splice(0, n);
     // Re-index the remaining rows.
@@ -565,10 +565,21 @@ app.controller('myCtrl', ['$scope', '$mdDialog', function ($scope, $mdDialog) {
     $scope.seedHasLoaded = true;
     LocalStorageManager.get('hasSeed').save();
     if (str.length === 5) {
-      $scope.seed = str;
-      if (!fromURL)
-        $scope.spellsCastTotal = Number(prompt('Total spells cast (all time)?'));
-      if (!isFinite($scope.spellsCastTotal)) $scope.spellsCastTotal = 0;
+      // Handle a different case for when the save game is loaded
+      // from a URL search params vs not so that it does not write
+      // to search params after reading from them, since the custom
+      // setter functions are not defined yet at that point.
+      // Maybe could be written in a better way but still
+      // clear enough nonetheless.
+      if (!fromURL) {
+        $scope.setSeed(str);
+        $scope.setSpellsCastTotal(Number(prompt('Total spells cast (all time)?')));
+        if (!isFinite($scope.spellsCastTotal)) $scope.setSpellsCastTotal(0);
+      }
+      else {
+          $scope.seed = str;
+          if (!isFinite($scope.spellsCastTotal)) $scope.spellsCastTotal = 0;
+      }
       $scope.spellsCastThisAscension = $scope.spellsCastTotal;
       $scope.update_cookies();
       if ($scope.fd_autoRun) {
@@ -580,7 +591,7 @@ app.controller('myCtrl', ['$scope', '$mdDialog', function ($scope, $mdDialog) {
     str = Base64.decode(str);
     str = str.split('|');
     var spl = str[2].split(';');
-    $scope.seed = spl[4];
+    $scope.setSeed(spl[4]);
     console.log('Seed: ' + $scope.seed);
 
     spl = str[4].split(';');
@@ -589,7 +600,7 @@ app.controller('myCtrl', ['$scope', '$mdDialog', function ($scope, $mdDialog) {
     spl = str[5].split(';');
     console.log(spl[7]);
 
-    $scope.spellsCastTotal = parseInt(spl[7].split(' ')[2]) || 0;
+    $scope.setSpellsCastTotal(parseInt(spl[7].split(' ')[2]) || 0);
     console.log('Total spells cast: ' + $scope.spellsCastTotal);
 
     $scope.spellsCastThisAscension = parseInt(spl[7].split(' ')[1]) || 0;
@@ -624,7 +635,7 @@ app.controller('myCtrl', ['$scope', '$mdDialog', function ($scope, $mdDialog) {
   }
   $scope.updateSeedAndCastsNotify = false;
   $scope.loadFromSeedAndCastCount = function() {
-    if (!isFinite($scope.spellsCastTotal)) $scope.spellsCastTotal = 0;
+    if (!isFinite($scope.spellsCastTotal)) $scope.setSpellsCastTotal(0);
     $scope.spellsCastThisAscension = $scope.spellsCastTotal;
     $scope.update_cookies();
     if ($scope.fd_autoRun) {
@@ -3448,6 +3459,28 @@ app.controller('myCtrl', ['$scope', '$mdDialog', function ($scope, $mdDialog) {
     $scope.spellsCastThisAscension = $scope.spellsCastTotal;
     $scope.load_game(null, true);
   }
+
+  // Whenever one of the search param values change, add it to the search params
+  // so that planner links are shareable (someone can copy their own planner
+  // link and another person can read it without needing their save file).
+  $scope.setSeed = function(seed) {
+    $scope.seed = seed;
+    let url = new URL(window.location.href);
+    url.searchParams.set('seed', seed);
+    history.pushState({}, "", url);
+  }
+  $scope.setSpellsCastTotal = function(spellsCastTotal) {
+    $scope.spellsCastTotal = spellsCastTotal;
+    let url = new URL(window.location.href);
+    if (spellsCastTotal == 0) {
+      url.searchParams.delete(spellsCastTotal);
+    }
+    else {
+      url.searchParams.set('spellsCast', spellsCastTotal);
+    }
+    history.pushState({}, "", url);
+  }
+
 
   LocalStorageManager.loadAll();
   $scope.wipeAllSettings = function() { 
